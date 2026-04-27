@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Anggota;
 
 class AnggotaController extends Controller
 {
@@ -20,10 +21,21 @@ class AnggotaController extends Controller
     }
 
     public function daftar(Request $request){
-        $nama_input = $request->input('nama');
-        $nim_input = $request->input('nim');
-        $alasan_area = $request->input('area');
 
-        return view('hasil_input', compact('nama_input', 'nim_input', 'alasan_area'));
+        //1. Tangkap & Simpan otomatis ke MySQL
+        Anggota::create([
+            'nama'      => $request->nama,
+            'nim'       => $request->nim,
+            'jenis_kelamin' => $request->jenis_kelamin,
+            'alasan'    => $request->alasan
+        ]);
+
+        //2. Jika sukses, kembali ke halaman daftar
+        return view('hasil_input', [
+            'nama_input'   => $request->nama,
+            'nim_input'    => $request->nim,
+            'jenis_kelamin_input' => $request->jenis_kelamin,
+            'alasan_area'  => $request->alasan
+        ]);
     }
 }

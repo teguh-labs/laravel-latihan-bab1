@@ -8,9 +8,9 @@
 </head>
 <body>
     <h1>Formulir Pendaftaran Anggota</h1>
-    <table>
-        @csrf
-        <form action="/proses-pendaftaran" method="post">
+    @csrf
+    <form action="/proses-pendaftaran" method="post">
+        <table>
             <tr>
                 <td><label for="nama">Masukkan Nama</label></td>
                 <td><input type="text" name="nama" id="nama"></td>
@@ -20,15 +20,24 @@
                 <td><input type="text" name="nim" id="nim"></td>
             </tr>
             <tr>
-                <td><label for="area">Alasan Masuk HIMMI</label></td>
-                <td><textarea name="area" id="area" cols="30" rows="10"></textarea></td>
+                <td>Jenis Kelamin</td>
+                <td>
+                    <input type="radio" name="jenis_kelamin" id="jk_lk" value="Laki-laki">
+                    <label for="jk_lk">Laki-laki</label>
+                    <input type="radio" name="jenis_kelamin" id="jk_pr" value="Perempuan">
+                    <label for="jk_pr">Perempuan</label>
+                </td>
             </tr>
             <tr>
-                <td rowspan="1">
+                <td><label for="alasan">Alasan Masuk HIMMI</label></td>
+                <td><textarea name="alasan" id="alasan" cols="30" rows="10"></textarea></td>
+            </tr>
+            <tr>
+                <td rowspan="2">
                     <button type="submit">Submit</button>
                 </td>
             </tr>
-        </form>
-    </table>
+        </table>
+    </form>
 </body>
 </html>
